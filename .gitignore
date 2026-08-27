@@ -7,13 +7,26 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Node dependencies
+# Dependencies
 node_modules/
 frontend/node_modules/
+.pnp
+.pnp.js
+
+# Production build outputs
 dist/
 frontend/dist/
 dist-ssr/
 *.local
+
+# Environment variables
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+frontend/.env
+frontend/.env.local
 
 # Editor directories and files
 .vscode/*
@@ -27,15 +40,6 @@ dist-ssr/
 *.sw?
 Thumbs.db
 
-# Environment variables
-.env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
-frontend/.env
-frontend/.env.local
-
 # Python / Backend (FastAPI, PyTorch, etc.)
 __pycache__/
 *.py[cod]
@@ -43,7 +47,6 @@ __pycache__/
 .Python
 build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/
@@ -73,6 +76,6 @@ data/processed/
 *.onnx
 *.weights
 
-# Vite cache
+# Vite cache & temp
 .vite/
 frontend/.vite/
