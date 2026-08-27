@@ -21,12 +21,11 @@ dist-ssr/
 
 # Environment variables
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+backend/.env
+backend/.env.*
 frontend/.env
-frontend/.env.local
+frontend/.env.*
 
 # Editor directories and files
 .vscode/*

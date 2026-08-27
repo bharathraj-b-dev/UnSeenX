@@ -1,7 +1,17 @@
 import React from 'react';
 import { systemMeta } from '../data/dashboardData';
+import { useAuth } from '../context/AuthContext';
 
 export default function TopHeader({ mobileOpen, setMobileOpen }) {
+  const { user, logout } = useAuth();
+
+  const getInitials = (name) => {
+    if (!name) return 'OP';
+    const parts = name.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  };
+
   return (
     <header className="top-header">
       <div className="header-left">
@@ -57,13 +67,27 @@ export default function TopHeader({ mobileOpen, setMobileOpen }) {
             <span className="notification-dot"></span>
           </button>
 
-          {/* Operator Profile */}
-          <div className="operator-profile" title="Signed in as MoES Hydrographic Survey Lead">
-            <div className="operator-avatar">OP</div>
+          {/* Operator Profile & Logout */}
+          <div className="operator-profile" title={user ? `Signed in as ${user.name} (${user.email})` : "Signed in as MoES Hydrographic Survey Lead"}>
+            <div className="operator-avatar">{getInitials(user?.name)}</div>
             <div className="operator-details">
-              <span className="operator-id">MoES Operator #04</span>
-              <span className="operator-role font-mono">ORV SAGAR NIDHI</span>
+              <span className="operator-id">{user?.name || "MoES Operator #04"}</span>
+              <span className="operator-role font-mono">{user?.email || "ORV SAGAR NIDHI"}</span>
             </div>
+            <button
+              type="button"
+              className="operator-logout-btn"
+              onClick={logout}
+              title="Sign Out of Abyss Scan"
+              aria-label="Sign Out"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>Logout</span>
+            </button>
           </div>
         </div>
       </div>

@@ -561,19 +561,76 @@ Model performance will depend on the quality, diversity, and representativeness 
 
 ---
 
+## 🔐 Authentication Setup
+
+Abyss Scan features a real FastAPI authentication backend powered by MongoDB with bcrypt password hashing and secure session handling.
+
+### 1. Requirements
+* **Node.js**: v18+ (Frontend)
+* **Python**: 3.10+ (FastAPI Backend)
+* **MongoDB**: Local MongoDB instance (`mongodb://localhost:27017`) or MongoDB Atlas URI
+
+### 2. Environment Variables
+Create a `.env` file in the `backend/` directory or root based on `backend/.env.example`:
+
+```bash
+MONGODB_URI=mongodb://localhost:27017
+DATABASE_NAME=abyss_scan
+JWT_SECRET=your_secure_jwt_secret_key
+JWT_EXPIRE_MINUTES=1440
+FRONTEND_URL=http://localhost:3000
+```
+
+### 3. Starting Backend (FastAPI)
+```bash
+# 1. Navigate to project root & install Python dependencies
+pip install -r backend/requirements.txt
+
+# 2. Start the FastAPI server on port 8000
+python -m uvicorn backend.app.main:app --port 8000 --reload
+```
+API Documentation will be available at: `http://localhost:8000/docs`
+
+### 4. Starting Frontend (React + Vite)
+```bash
+# 1. Install npm dependencies
+npm install
+
+# 2. Start Vite development server
+npm run dev
+```
+Frontend application will be live at: `http://localhost:3000`
+
+### 5. Authentication Workflows
+* **Registration (`/register`)**:
+  - Validates full name, operator email, and password (min 6 chars).
+  - Enforces unique email constraint in the MongoDB `users` collection.
+  - Hashes passwords using `bcrypt` (never stored in plain-text).
+* **Sign In (`/login`)**:
+  - Verifies credentials against bcrypt hash.
+  - Issues signed JWT token via secure HTTP-only cookies and Bearer fallback.
+  - Redirects operator to the protected Command Center Overview.
+* **Session Persistence & Protection**:
+  - Application checks `GET /api/auth/me` on startup.
+  - All survey modules (Dashboard, Sonar Analysis, Marine Map, Detection History, Reports) are protected.
+  - Sign Out clears active session cookies and returns to `/login`.
+
+---
+
 # 👥 Project
 
 **Abyss Scan**
 
 AI-powered underwater intelligence for marine debris and anomaly detection.
 
-**SIH Problem Statement:** SIH26057
-**Organization:** Ministry of Earth Sciences (MoES)
-**Category:** Software
-**Theme:** Renewable / Sustainable Energy
+**SIH Problem Statement:** SIH26057  
+**Organization:** Ministry of Earth Sciences (MoES)  
+**Category:** Software  
+**Theme:** Renewable / Sustainable Energy  
 
 ---
 
 > **See beneath the surface. Detect what matters.**
 >
 > **Abyss Scan** 🌊
+
